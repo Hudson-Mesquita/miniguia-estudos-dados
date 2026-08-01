@@ -62,8 +62,8 @@ As respostas geradas serão avaliadas considerando os seguintes critérios:
 
 ### Objetivo
 
-Compreender como as tecnologias selecionadas se relacionam dentro de um fluxo de
-Engenharia de Dados.
+Comparar Pandas e PySpark, identificando suas diferenças de arquitetura,
+execução, escalabilidade e cenários de utilização.
 
 ### Fontes selecionadas
 
