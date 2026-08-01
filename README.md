@@ -1,4 +1,4 @@
-# miniguia-estudos-dados
+# miniguia-estudos-dados  WORK IN PROGRESS
 Utilização do Gemini Notebook ''Do Pandas ao Databricks'', construindo pipelines de dados reproduzíveis e escaláveis com Python, PySpark e Docker.
 
 Como transformar uma análise local feita com Pandas em um fluxo de dados escalável, reproduzível e executável em uma plataforma como o Databricks?
