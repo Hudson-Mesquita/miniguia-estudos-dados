@@ -40,7 +40,7 @@ O NotebookLM será utilizado para consultar fontes selecionadas, comparar concei
 
 ## Estrutura do repositório:
 ```text
-   notebooklm-engenharia-de-dados/
+   Miniguia-estudos-dados/
    │
    ├── README.md
    ├── docs/
