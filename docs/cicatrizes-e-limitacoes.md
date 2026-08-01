@@ -1,209 +1,434 @@
-# Curadoria de Fontes
+# Cicatrizes e Limitações
 
-## 1. Objetivo da curadoria
+## 1. Objetivo
 
-A curadoria foi realizada com o objetivo de reunir materiais que permitam
-compreender como Python, Pandas, PySpark, Docker e Databricks se relacionam
-dentro de um fluxo de Engenharia de Dados.
+Este documento registra as dificuldades, limitações e possíveis inconsistências
+observadas durante a utilização do NotebookLM como ferramenta de aprendizagem
+sobre Engenharia de Dados.
 
-As fontes foram selecionadas considerando os seguintes critérios:
+O termo "cicatrizes" representa os problemas encontrados durante o processo,
+os ajustes realizados nos prompts e os aprendizados obtidos após a análise
+crítica das respostas.
 
-- autoridade e confiabilidade;
-- relevância para o tema;
-- complementaridade entre teoria e prática;
-- presença de exemplos técnicos;
-- aplicabilidade em um pipeline de dados;
-- possibilidade de comparação entre diferentes abordagens.
-
-As fontes foram divididas em principais e complementares. As fontes principais
-fornecem a base conceitual e técnica do estudo. As fontes complementares
-apresentam exemplos práticos, comparações e explicações adicionais.
+O objetivo não é apenas destacar erros da ferramenta, mas compreender como a
+qualidade das fontes, a formulação das perguntas e a validação humana
+influenciam o resultado produzido pela inteligência artificial.
 
 ---
 
-## 2. Fontes principais
+## 2. Prompts genéricos geram respostas genéricas
 
-### 2.1 Fundamentals of Data Engineering
+### Problema observado
 
-- **Título:** Fundamentals of Data Engineering: Plan and Build Robust Data Systems
-- **Autores:** Joe Reis e Matt Housley
-- **Editora:** O'Reilly Media
-- **Ano:** 2022
-- **Tipo:** Livro
-- **Área:** Fundamentos e arquitetura de Engenharia de Dados
+No primeiro experimento, foi utilizado o seguinte prompt:
 
-#### Motivo da escolha
+> Explique Pandas e PySpark.
 
-O livro foi escolhido como principal base conceitual do projeto por apresentar
-o ciclo de vida da Engenharia de Dados e as principais preocupações envolvidas
-na construção de sistemas de dados robustos.
+A resposta apresentou definições corretas e objetivas, mas não aprofundou
+aspectos como:
 
-#### Contribuição para o estudo
+- modelo de execução;
+- utilização de memória;
+- processamento local ou distribuído;
+- facilidade de desenvolvimento;
+- custos operacionais;
+- cenários de escolha;
+- limitações de cada ferramenta.
 
-A fonte será utilizada para compreender onde ferramentas como Pandas, PySpark,
-Docker e Databricks se encaixam dentro do ciclo de vida dos dados, evitando que
-as tecnologias sejam estudadas de maneira isolada.
+### Possível causa
 
-#### Limitações
+O prompt não indicava:
 
-O livro possui foco maior em princípios, arquiteturas e decisões de engenharia
-do que em tutoriais detalhados sobre ferramentas específicas.
+- o nível de profundidade esperado;
+- quais critérios deveriam ser comparados;
+- o formato da resposta;
+- um cenário prático;
+- o objetivo final da comparação.
 
----
+Dessa forma, o NotebookLM respondeu de maneira ampla, priorizando uma
+introdução resumida.
 
-### 2.2 Pandas — Scaling to Large Datasets
+### Ajuste realizado
 
-- **Organização:** Pandas
-- **Tipo:** Documentação oficial
-- **Link:** https://pandas.pydata.org/docs/user_guide/scale.html
-- **Área:** Processamento local e escalabilidade
+O prompt foi reformulado para solicitar:
 
-#### Motivo da escolha
+- comparação por volume;
+- uso de memória;
+- modelo de execução;
+- papel de cada ferramenta;
+- exemplos práticos;
+- apresentação em formato de tabela.
 
-A documentação apresenta as limitações e estratégias relacionadas à utilização
-do Pandas com conjuntos de dados maiores que a memória disponível.
+### Aprendizado
 
-#### Contribuição para o estudo
+Perguntas abstratas tendem a produzir respostas abstratas.
 
-Será utilizada para identificar os cenários nos quais o Pandas é adequado e os
-casos em que pode ser necessário adotar uma ferramenta de processamento
-distribuído.
-
----
-
-### 2.3 PySpark — Getting Started
-
-- **Organização:** Apache Spark
-- **Tipo:** Documentação oficial
-- **Link:** https://spark.apache.org/docs/latest/api/python/getting_started/index.html
-- **Área:** Processamento distribuído
-
-#### Motivo da escolha
-
-A documentação oficial fornece a base necessária para compreender a API
-PySpark e o processamento distribuído com Apache Spark.
-
-#### Contribuição para o estudo
-
-Será utilizada para estudar DataFrames, transformações, ações, execução lazy e
-distribuição do processamento.
+Quanto mais específico for o objetivo do prompt, maior será a probabilidade de
+a resposta apresentar critérios úteis para estudo e tomada de decisão.
 
 ---
 
-### 2.4 Docker — Get Started
+## 3. A especificidade melhora a organização da resposta
 
-- **Organização:** Docker
-- **Tipo:** Documentação oficial
-- **Link:** https://docs.docker.com/get-started/
-- **Área:** Contêineres e reprodução de ambientes
+### Problema observado
 
-#### Motivo da escolha
+Ao solicitar apenas uma explicação sobre várias tecnologias, existe o risco de
+o resultado se transformar em uma sequência de definições isoladas.
 
-A fonte apresenta os conceitos fundamentais de imagens, contêineres,
-Dockerfiles e execução de aplicações em ambientes isolados.
+### Ajuste realizado
 
-#### Contribuição para o estudo
+No segundo experimento, o prompt solicitou que Python, Pandas, PySpark, Docker e
+Databricks fossem relacionados seguindo a evolução de um projeto local até uma
+plataforma escalável.
 
-Será utilizada para compreender como o Docker pode garantir que um pipeline
-Python seja executado de maneira consistente em diferentes ambientes.
+Essa estrutura levou o NotebookLM a organizar a resposta nas seguintes etapas:
 
----
+1. desenvolvimento local com Python e Pandas;
+2. reprodução do ambiente com Docker;
+3. processamento distribuído com PySpark;
+4. execução e governança no Databricks.
 
-### 2.5 Databricks Reference Architectures
+### Resultado
 
-- **Organização:** Databricks
-- **Tipo:** Documentação oficial
-- **Link:** https://docs.databricks.com/aws/en/lakehouse-architecture/reference
-- **Área:** Arquitetura de plataformas de dados
+A resposta apresentou uma narrativa mais clara e permitiu compreender como as
+tecnologias podem participar de diferentes etapas de um fluxo de Engenharia de
+Dados.
 
-#### Motivo da escolha
+### Aprendizado
 
-A fonte apresenta arquiteturas de referência envolvendo ingestão,
-armazenamento, transformação, processamento, governança e consumo de dados.
-
-#### Contribuição para o estudo
-
-Será utilizada para relacionar os estudos locais de Pandas, PySpark e Docker
-com uma plataforma de dados executada em cloud.
+Solicitar uma sequência lógica ou um cenário de uso pode ser mais eficiente do
+que pedir apenas definições individuais.
 
 ---
 
-## 3. Fontes complementares
+## 4. Respostas podem apresentar limites numéricos sem contexto
 
-### 3.1 Conversão entre Pandas e PySpark no Databricks
+### Problema observado
 
-- **Link:** https://docs.databricks.com/aws/en/pandas/pyspark-pandas-conversion
-- **Tipo:** Documentação oficial
-- **Finalidade:** compreender a conversão entre DataFrames Pandas e PySpark por
-  meio do Apache Arrow.
+Em uma das respostas, o NotebookLM apresentou valores específicos para indicar
+quando Pandas ou PySpark deveriam ser utilizados, mencionando exemplos como:
 
-### 3.2 Pandas API on Spark
+- Pandas para conjuntos de dados de até aproximadamente 1 ou 2 GB;
+- migração para PySpark ao ultrapassar aproximadamente 10 GB.
 
-- **Link:** https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_ps.html
-- **Tipo:** Documentação oficial
-- **Finalidade:** estudar uma API semelhante ao Pandas executada sobre o Spark.
+### Risco identificado
 
-### 3.3 Docker for Data Engineers
+Esses valores podem ser interpretados como regras universais, embora a escolha
+entre Pandas e PySpark também dependa de fatores como:
 
-- **Link:** https://dataskew.io/blog/docker-for-data-engineers/
-- **Tipo:** Artigo técnico
-- **Finalidade:** observar exemplos de Dockerfiles e práticas de
-  conteinerização aplicadas a pipelines Python.
+- memória disponível;
+- formato dos arquivos;
+- número e tipo das operações;
+- nível de paralelismo;
+- frequência do processamento;
+- tempo aceitável de execução;
+- infraestrutura disponível;
+- custo de manutenção;
+- crescimento esperado dos dados.
 
-### 3.4 Spark Cluster com Docker Compose
+Um arquivo de determinado tamanho pode consumir muito mais memória depois de
+ser carregado e transformado. Da mesma forma, um conjunto maior pode ainda ser
+processado localmente dependendo da máquina e da estratégia utilizada.
 
-- **Link:** https://levelup.gitconnected.com/how-to-run-apache-spark-cluster-master-worker-using-docker-compose-2a9fc2389dac
-- **Tipo:** Tutorial prático
-- **Finalidade:** compreender a criação de um ambiente local com Spark Master,
-  Workers e Jupyter utilizando Docker Compose.
+### Tratamento adotado
 
-### 3.5 Apache Spark Deep Dive
+Os valores mencionados pela IA serão tratados apenas como exemplos
+aproximados, e não como limites técnicos rígidos.
 
-- **Link:** https://medium.com/@amannandan519/apache-spark-the-complete-deep-dive-ddd3d82ba5d7
-- **Tipo:** Artigo de aprofundamento
-- **Finalidade:** complementar o estudo sobre arquitetura interna, execução,
-  particionamento, joins, memória e otimização do Spark.
+### Aprendizado
 
-### 3.6 Pandas versus PySpark
-
-- **Link:** https://www.cloudthat.com/resources/blog/comparing-pandas-and-pyspark-for-scalable-data-workflows
-- **Tipo:** Artigo comparativo
-- **Finalidade:** fornecer uma comparação introdutória entre processamento local
-  e distribuído.
-
-### 3.7 Docker Tutorial for Beginners
-
-- **Link:** https://www.youtube.com/watch?v=3c-iBn73dDE
-- **Tipo:** Vídeo
-- **Finalidade:** reforçar visualmente os conceitos fundamentais do Docker.
+Respostas que apresentam números muito específicos devem ser comparadas com as
+fontes originais antes de serem incorporadas ao material final.
 
 ---
 
-## 4. Estratégia de utilização
+## 5. Simplificações técnicas podem esconder exceções
 
-As fontes não serão necessariamente utilizadas simultaneamente em todas as
-consultas. Para cada conjunto de prompts, serão selecionadas apenas as fontes
-relacionadas ao tema analisado.
+### Problema observado
+
+A resposta descreveu o Pandas de maneira resumida como uma ferramenta
+síncrona, executada em uma única máquina e limitada a uma única thread.
+
+Essa descrição ajuda na comparação introdutória com o Spark, mas pode reduzir
+um assunto mais complexo a uma regra absoluta.
+
+### Risco identificado
+
+Explicações simplificadas podem ser úteis didaticamente, mas também podem:
+
+- ignorar otimizações internas;
+- desconsiderar bibliotecas auxiliares;
+- ocultar diferenças entre operações;
+- transformar tendências gerais em regras universais;
+- gerar interpretações incorretas sobre desempenho.
+
+### Tratamento adotado
+
+O miniguia deverá diferenciar:
+
+- simplificações utilizadas para ensino;
+- comportamento predominante da ferramenta;
+- exceções técnicas;
+- decisões que dependem do contexto.
+
+### Aprendizado
+
+Uma explicação clara não é necessariamente uma explicação completa.
+
+---
+
+## 6. A IA pode expandir o assunto além do solicitado
+
+### Problema observado
+
+Ao explicar a evolução até o Databricks, a resposta introduziu conceitos
+adicionais, como:
+
+- arquitetura medalhão;
+- Unity Catalog;
+- CI/CD;
+- pipelines declarativos;
+- automação de recursos;
+- integração com Git.
+
+Esses elementos podem ser relevantes, mas nem todos faziam parte diretamente
+da pergunta inicial.
+
+### Risco identificado
+
+A inclusão de muitos conceitos pode:
+
+- desviar o foco da questão principal;
+- aumentar a complexidade para iniciantes;
+- introduzir tecnologias ainda não presentes nas fontes prioritárias;
+- dificultar a distinção entre conteúdo essencial e complementar.
+
+### Tratamento adotado
+
+Os conteúdos adicionais serão avaliados antes de entrar no miniguia.
+
+Quando forem relevantes, serão apresentados como aprofundamento, e não como
+parte obrigatória do fluxo básico.
+
+### Aprendizado
+
+Uma resposta mais extensa não é automaticamente uma resposta melhor.
+
+O conteúdo deve ser avaliado de acordo com o objetivo original da pergunta.
+
+---
+
+## 7. A presença de citações não elimina a necessidade de validação
+
+### Problema observado
+
+O NotebookLM apresenta referências associadas às respostas, o que facilita a
+identificação das fontes utilizadas.
+
+Entretanto, uma citação pode sustentar apenas parte de uma afirmação ou estar
+relacionada a uma explicação mais geral.
+
+### Risco identificado
+
+Aceitar automaticamente uma resposta por possuir citações pode levar à
+incorporação de:
+
+- interpretações excessivamente amplas;
+- generalizações;
+- valores fora de contexto;
+- conclusões que não aparecem diretamente na fonte;
+- combinações de ideias provenientes de documentos diferentes.
+
+### Tratamento adotado
+
+Afirmações importantes serão verificadas diretamente nas fontes oficiais,
+principalmente quando envolverem:
+
+- números;
+- limitações técnicas;
+- recomendações de arquitetura;
+- comparações de desempenho;
+- práticas de segurança;
+- decisões de implantação.
+
+### Aprendizado
+
+A citação facilita a validação, mas não substitui a leitura crítica da fonte.
+
+---
+
+## 8. Muitas fontes podem reduzir o foco da resposta
+
+### Problema observado
+
+O notebook utilizado no projeto contém um número elevado de fontes sobre
+Pandas, PySpark, Docker, Spark, Databricks e Engenharia de Dados.
+
+Embora essa variedade aumente a quantidade de contexto disponível, ela também
+pode levar a respostas que misturam tópicos diferentes.
+
+### Possíveis consequências
+
+- respostas excessivamente abrangentes;
+- utilização de fontes pouco relacionadas à pergunta;
+- repetição de conceitos;
+- inclusão de ferramentas não solicitadas;
+- dificuldade para identificar a origem de algumas afirmações.
+
+### Estratégia adotada
+
+Antes de cada pergunta, serão priorizadas apenas as fontes relacionadas ao
+tema analisado.
 
 Exemplos:
 
 - Pandas e PySpark para comparações de escalabilidade;
-- Docker e Docker Compose para reprodução de ambientes;
-- PySpark e Databricks para processamento distribuído em cloud;
-- livro e arquiteturas de referência para questões conceituais.
+- Docker e Docker Compose para ambientes reproduzíveis;
+- Spark e Databricks para processamento distribuído;
+- livro e arquitetura de referência para conceitos gerais.
 
-Essa separação tem como objetivo reduzir respostas genéricas e facilitar a
-identificação das fontes utilizadas pelo Gemini Notebook.
+### Aprendizado
+
+A qualidade da seleção de fontes pode ser mais importante do que a quantidade
+total disponível.
 
 ---
 
-## 5. Critérios de confiabilidade
+## 9. Fontes complementares podem conter simplificações
 
-As documentações oficiais serão consideradas fontes de maior autoridade para
-questões técnicas.
+### Problema observado
 
-Artigos, blogs e vídeos serão utilizados como fontes complementares e suas
-afirmações mais importantes serão comparadas com a documentação oficial.
+Além das documentações oficiais, o projeto utiliza:
 
-Também serão registradas possíveis divergências, informações desatualizadas,
-limitações das fontes e dificuldades encontradas durante as consultas.
+- artigos do Medium;
+- blogs técnicos;
+- vídeos;
+- tutoriais;
+- comparações produzidas por empresas.
+
+Essas fontes geralmente são mais didáticas e práticas, mas podem apresentar:
+
+- opiniões pessoais;
+- simplificações;
+- comandos desatualizados;
+- configurações específicas de determinado ambiente;
+- ausência de explicações sobre limitações;
+- boas práticas tratadas como regras universais.
+
+### Estratégia adotada
+
+As fontes complementares serão utilizadas para:
+
+- exemplos;
+- analogias;
+- laboratórios;
+- explicações introdutórias;
+- comparação entre abordagens.
+
+As documentações oficiais serão priorizadas para validar:
+
+- comportamento das ferramentas;
+- configurações;
+- APIs;
+- arquitetura;
+- limitações;
+- recomendações técnicas.
+
+### Aprendizado
+
+Uma fonte pode ser didaticamente boa sem ser a melhor autoridade técnica sobre
+o assunto.
+
+---
+
+## 10. Limitações na geração de exemplos práticos
+
+### Problema observado
+
+Quando solicitado a criar exemplos, o NotebookLM pode combinar conceitos
+presentes em fontes diferentes e produzir um cenário aparentemente coerente.
+
+Entretanto, o exemplo nem sempre representa uma implementação completa ou
+diretamente executável.
+
+### Possíveis problemas
+
+- ausência de dependências;
+- versões incompatíveis;
+- comandos incompletos;
+- configurações não explicadas;
+- código ilustrativo tratado como código de produção;
+- mistura entre conceitos de Docker e Spark;
+- suposição de infraestrutura não mencionada.
+
+### Estratégia adotada
+
+Os exemplos gerados serão classificados como:
+
+- conceituais;
+- pseudocódigo;
+- demonstrativos;
+- executáveis.
+
+Somente exemplos testados serão apresentados como executáveis.
+
+### Aprendizado
+
+Código plausível não significa código validado.
+
+---
+
+## 11. Limitações do escopo do projeto
+
+Este projeto não pretende produzir uma documentação completa sobre todas as
+tecnologias estudadas.
+
+O escopo está concentrado em compreender:
+
+- o papel do Pandas na análise e prototipagem local;
+- a transição para processamento distribuído com PySpark;
+- o uso do Docker para reprodução de ambientes;
+- a relação entre Apache Spark, PySpark e Databricks;
+- a evolução de um fluxo local para uma plataforma escalável.
+
+Tópicos como segurança, otimização avançada, custos em cloud, observabilidade,
+orquestração e governança poderão ser mencionados, mas não serão explorados em
+profundidade.
+
+---
+
+## 12. Quadro-resumo das cicatrizes
+
+| Cicatriz observada | Consequência | Estratégia utilizada |
+|---|---|---|
+| Prompt excessivamente amplo | Resposta superficial | Definir critérios e formato |
+| Muitas fontes selecionadas | Perda de foco | Selecionar fontes por assunto |
+| Limites numéricos rígidos | Generalização incorreta | Validar contexto e documentação |
+| Explicações simplificadas | Perda de nuances | Registrar exceções e limitações |
+| Conteúdo além do solicitado | Aumento desnecessário do escopo | Separar conteúdo principal e complementar |
+| Citações aceitas sem revisão | Possível interpretação incorreta | Consultar diretamente a fonte |
+| Exemplos não testados | Código aparentemente correto | Classificar e testar os exemplos |
+| Blogs tratados como autoridade | Risco de conteúdo desatualizado | Priorizar documentação oficial |
+
+---
+
+## 13. Conclusão
+
+Os experimentos demonstraram que o NotebookLM pode organizar conteúdos,
+relacionar ferramentas e transformar fontes técnicas em explicações mais
+acessíveis.
+
+Entretanto, os resultados dependem diretamente de:
+
+- qualidade das fontes;
+- seleção dos documentos;
+- especificidade do prompt;
+- contexto fornecido;
+- validação realizada pelo usuário.
+
+A ferramenta funciona melhor como apoio ao processo de aprendizagem do que
+como substituta da documentação oficial ou da análise crítica.
+
+As principais cicatrizes observadas mostram que o uso responsável de
+inteligência artificial exige formular boas perguntas, verificar afirmações e
+reconhecer os limites das respostas produzidas.
