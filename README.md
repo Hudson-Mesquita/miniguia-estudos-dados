@@ -39,19 +39,21 @@ O NotebookLM será utilizado para consultar fontes selecionadas, comparar concei
 * Videos tutoriais extras de Youtube para explicação prática de conteúdo e reforço de apoio
 
 ## Estrutura do repositório:
-notebooklm-engenharia-de-dados/
-│
-├── README.md
-├── docs/
-│   ├── curadoria-de-fontes.md
-│   ├── engenharia-de-prompts.md
-│   ├── cicatrizes-e-limitacoes.md
-│   └── miniguia.md
-│
-├── assets/
-│   └── capturas-notebooklm/
-│
-└── exemplos/
-    ├── pandas/
-    ├── pyspark/
-    └── docker/
+```text
+   notebooklm-engenharia-de-dados/
+   │
+   ├── README.md
+   ├── docs/
+   │   ├── curadoria-de-fontes.md
+   │   ├── engenharia-de-prompts.md
+   │   ├── cicatrizes-e-limitacoes.md
+   │   └── miniguia.md
+   │
+   ├── assets/
+   │   └── capturas-notebooklm/
+   │
+   └── exemplos/
+       ├── pandas/
+       ├── pyspark/
+       └── docker/
+```
